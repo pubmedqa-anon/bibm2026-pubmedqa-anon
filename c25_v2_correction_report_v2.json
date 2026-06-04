@@ -1,0 +1,1185 @@
+{
+  "note": "v2: BH-FDR + Holm correction within pre-registered families. F5 now includes both Llama (degenerate) and DeepSeek (non-degenerate) SciFact p-values. TOST equivalence (c31) reported separately at family head.",
+  "alpha": 0.05,
+  "tost_equivalence_supplementary": {
+    "experiment": "c31_scifact_noise_null_tost",
+    "comparison": "deepseek_scifact: oracle vs oracle_distractor",
+    "margin": 0.03,
+    "ci90_diff_oracle_minus_distractor": {
+      "accuracy": [
+        -0.01088139281828071,
+        0.017410228509249226
+      ],
+      "macro_f1": [
+        -0.012728590866124755,
+        0.01659150922349161
+      ]
+    },
+    "decision": {
+      "accuracy": {
+        "equivalent": true,
+        "margin": 0.03,
+        "ci90": [
+          -0.01088139281828071,
+          0.017410228509249226
+        ]
+      },
+      "macro_f1": {
+        "equivalent": true,
+        "margin": 0.03,
+        "ci90": [
+          -0.012728590866124755,
+          0.01659150922349161
+        ]
+      }
+    },
+    "note": "TOST is an equivalence procedure (one-sided pair). Its decision is whether the 90%% CI of (oracle-distractor) lies entirely within +-margin. We record this here for transparency and do NOT inject TOST into the BH/Holm pool — mixing two-sided null tests with one-sided equivalence tests is inappropriate."
+  },
+  "families": {
+    "F1_main_ablation": {
+      "description": "Main evidence-ablation effects (oracle vs BM25-top3 vs question-only), DeepSeek. Table II.",
+      "n_tests": 4,
+      "n_raw_sig": 4,
+      "n_survives_holm": 4,
+      "n_survives_bh": 4,
+      "tests": [
+        {
+          "comparison": "single_vs_twostage",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c10_statistical_tests/c10_paired_bootstrap_report.json"
+        },
+        {
+          "comparison": "single_vs_twostage",
+          "metric": "macro_f1",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c10_statistical_tests/c10_paired_bootstrap_report.json"
+        },
+        {
+          "comparison": "full_context_vs_bm25_top3",
+          "metric": "macro_f1",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c10_statistical_tests/c10_paired_bootstrap_report.json"
+        },
+        {
+          "comparison": "full_context_vs_question_only",
+          "metric": "macro_f1",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c10_statistical_tests/c10_paired_bootstrap_report.json"
+        }
+      ]
+    },
+    "F4_conclusion_intervention": {
+      "description": "Conclusion-sentence causal intervention (E4 DeepSeek remove/restore, length-matched control, Llama replication). The paper's strongest causal evidence.",
+      "n_tests": 21,
+      "n_raw_sig": 18,
+      "n_survives_holm": 16,
+      "n_survives_bh": 18,
+      "tests": [
+        {
+          "comparison": "deepseek_oracle_minus_conclusion_vs_deepseek_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_deepseek_e4_bootstrap.json"
+        },
+        {
+          "comparison": "deepseek_oracle_minus_conclusion_vs_deepseek_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_deepseek_e4_bootstrap.json"
+        },
+        {
+          "comparison": "deepseek_oracle_minus_conclusion_vs_deepseek_oracle",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_deepseek_e4_bootstrap.json"
+        },
+        {
+          "comparison": "deepseek_bm25_top3_plus_conclusion_vs_deepseek_bm25_top3",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_deepseek_e4_bootstrap.json"
+        },
+        {
+          "comparison": "deepseek_bm25_top3_plus_conclusion_vs_deepseek_bm25_top3",
+          "metric": "macro_f1",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_deepseek_e4_bootstrap.json"
+        },
+        {
+          "comparison": "deepseek_bm25_top3_plus_conclusion_vs_deepseek_bm25_top3",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_deepseek_e4_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_vs_oracle_minus_conclusion",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_length_confound_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_vs_oracle_minus_conclusion",
+          "metric": "macro_f1",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_length_confound_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_vs_oracle_minus_conclusion",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_length_confound_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_minus_random_vs_oracle_minus_conclusion",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_length_confound_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_minus_random_vs_oracle_minus_conclusion",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_length_confound_bootstrap.json"
+        },
+        {
+          "comparison": "E4:oracle_minus_conclusion_vs_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E4:oracle_minus_conclusion_vs_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E4:bm25_top3_plus_conclusion_vs_bm25_top3",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E4:bm25_top3_plus_conclusion_vs_bm25_top3",
+          "metric": "macro_f1",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_vs_oracle_minus_random",
+          "metric": "accuracy",
+          "p_raw": 0.0016,
+          "p_holm": 0.0096,
+          "p_bh": 0.0021,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_length_confound_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_vs_oracle_minus_random",
+          "metric": "macro_f1",
+          "p_raw": 0.0156,
+          "p_holm": 0.078,
+          "p_bh": 0.019271,
+          "raw_sig_005": true,
+          "survives_holm_005": false,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_length_confound_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_minus_random_vs_oracle_minus_conclusion",
+          "metric": "macro_f1",
+          "p_raw": 0.0242,
+          "p_holm": 0.0968,
+          "p_bh": 0.028233,
+          "raw_sig_005": true,
+          "survives_holm_005": false,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_length_confound_bootstrap.json"
+        },
+        {
+          "comparison": "E4:oracle_minus_conclusion_vs_oracle",
+          "metric": "mppr",
+          "p_raw": 0.0562,
+          "p_holm": 0.1686,
+          "p_bh": 0.062116,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E4:bm25_top3_plus_conclusion_vs_bm25_top3",
+          "metric": "mppr",
+          "p_raw": 0.1388,
+          "p_holm": 0.2776,
+          "p_bh": 0.1408,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_vs_oracle_minus_random",
+          "metric": "mppr",
+          "p_raw": 0.1408,
+          "p_holm": 0.2776,
+          "p_bh": 0.1408,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_length_confound_bootstrap.json"
+        }
+      ]
+    },
+    "F2_distractor_null": {
+      "description": "Noise-robustness NULL claims: distractor sweeps (DeepSeek E2 + Llama E2) and oracle-vs-distractor (DeepSeek C14, Llama C15).",
+      "n_tests": 42,
+      "n_raw_sig": 4,
+      "n_survives_holm": 4,
+      "n_survives_bh": 4,
+      "tests": [
+        {
+          "comparison": "E2:distractor_n5_cross_vs_oracle",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n10_cross_vs_oracle",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n10_same_vs_oracle",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n5_same_vs_oracle",
+          "metric": "mppr",
+          "p_raw": 0.0004,
+          "p_holm": 0.0156,
+          "p_bh": 0.0042,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n10_cross_vs_deepseek_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.0928,
+          "p_holm": 1.0,
+          "p_bh": 0.6252,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "llama_oracle_vs_distractor",
+          "metric": "mppr",
+          "p_raw": 0.1002,
+          "p_holm": 1.0,
+          "p_bh": 0.6252,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c15_llama_oracle_distractor/llama_oracle_vs_distractor_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n5_same_vs_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.1042,
+          "p_holm": 1.0,
+          "p_bh": 0.6252,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n10_cross_vs_deepseek_oracle",
+          "metric": "mppr",
+          "p_raw": 0.226,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_vs_distractor",
+          "metric": "macro_f1",
+          "p_raw": 0.274,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c14_oracle_distractor/oracle_vs_distractor_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n10_same_vs_deepseek_oracle",
+          "metric": "mppr",
+          "p_raw": 0.3324,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n10_cross_vs_deepseek_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.3332,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_vs_distractor",
+          "metric": "accuracy",
+          "p_raw": 0.4202,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c14_oracle_distractor/oracle_vs_distractor_bootstrap.json"
+        },
+        {
+          "comparison": "llama_oracle_vs_distractor",
+          "metric": "macro_f1",
+          "p_raw": 0.4398,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c15_llama_oracle_distractor/llama_oracle_vs_distractor_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n1_cross_vs_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.4458,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n1_cross_vs_deepseek_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.5052,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n1_same_vs_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.542,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n1_same_vs_oracle",
+          "metric": "mppr",
+          "p_raw": 0.5442,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n5_cross_vs_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.5542,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n10_same_vs_deepseek_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.5556,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n5_cross_vs_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.5558,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n5_cross_vs_deepseek_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.578,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n10_same_vs_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.5992,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n5_cross_vs_deepseek_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.6216,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n10_same_vs_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.6508,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "oracle_vs_distractor",
+          "metric": "mppr",
+          "p_raw": 0.6548,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c14_oracle_distractor/oracle_vs_distractor_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n10_same_vs_deepseek_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.6722,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n5_same_vs_deepseek_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.6818,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n10_cross_vs_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.6824,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n1_same_vs_deepseek_oracle",
+          "metric": "mppr",
+          "p_raw": 0.7228,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n1_same_vs_deepseek_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.7772,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n10_cross_vs_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.7778,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n1_cross_vs_deepseek_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.785,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n5_cross_vs_deepseek_oracle",
+          "metric": "mppr",
+          "p_raw": 0.7888,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n1_same_vs_deepseek_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.7912,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "llama_oracle_vs_distractor",
+          "metric": "accuracy",
+          "p_raw": 0.8234,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c15_llama_oracle_distractor/llama_oracle_vs_distractor_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n5_same_vs_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.8486,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n5_same_vs_deepseek_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.8598,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n1_cross_vs_deepseek_oracle",
+          "metric": "mppr",
+          "p_raw": 0.877,
+          "p_holm": 1.0,
+          "p_bh": 0.969316,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n1_cross_vs_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.9474,
+          "p_holm": 1.0,
+          "p_bh": 1.0,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "distractor_n5_same_vs_deepseek_oracle",
+          "metric": "mppr",
+          "p_raw": 0.9626,
+          "p_holm": 1.0,
+          "p_bh": 1.0,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n1_cross_vs_oracle",
+          "metric": "mppr",
+          "p_raw": 1.0,
+          "p_holm": 1.0,
+          "p_bh": 1.0,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E2:distractor_n1_same_vs_oracle",
+          "metric": "accuracy",
+          "p_raw": 1.0,
+          "p_holm": 1.0,
+          "p_bh": 1.0,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        }
+      ]
+    },
+    "F3_retrieval_method": {
+      "description": "Conclusion-aware retrieval method claims: C22 K=3 dose-response + K=5 equal-budget.",
+      "n_tests": 18,
+      "n_raw_sig": 15,
+      "n_survives_holm": 14,
+      "n_survives_bh": 15,
+      "tests": [
+        {
+          "comparison": "hard_vs_plain_bm25_top3",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "hard_vs_plain_bm25_top3",
+          "metric": "macro_f1",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "hard_vs_plain_bm25_top3",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "soft_w1.5_vs_plain_bm25_top3",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "soft_w2.0_vs_plain_bm25_top3",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "soft_w2.0_vs_plain_bm25_top3",
+          "metric": "macro_f1",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "soft_w2.0_vs_plain_bm25_top3",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "soft_w3.0_vs_plain_bm25_top3",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "soft_w3.0_vs_plain_bm25_top3",
+          "metric": "macro_f1",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "soft_w3.0_vs_plain_bm25_top3",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "soft_w1.5_vs_plain_bm25_top3",
+          "metric": "accuracy",
+          "p_raw": 0.0008,
+          "p_holm": 0.0064,
+          "p_bh": 0.001309,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "plain_top5_vs_soft_w2.0_top5",
+          "metric": "mppr",
+          "p_raw": 0.0034,
+          "p_holm": 0.0238,
+          "p_bh": 0.0051,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_topk5_bootstrap.json"
+        },
+        {
+          "comparison": "soft_w1.5_vs_plain_bm25_top3",
+          "metric": "macro_f1",
+          "p_raw": 0.0042,
+          "p_holm": 0.0252,
+          "p_bh": 0.005815,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json"
+        },
+        {
+          "comparison": "plain_top5_vs_soft_w3.0_top5",
+          "metric": "mppr",
+          "p_raw": 0.0046,
+          "p_holm": 0.0252,
+          "p_bh": 0.005914,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_topk5_bootstrap.json"
+        },
+        {
+          "comparison": "plain_top5_vs_soft_w2.0_top5",
+          "metric": "accuracy",
+          "p_raw": 0.036,
+          "p_holm": 0.144,
+          "p_bh": 0.0432,
+          "raw_sig_005": true,
+          "survives_holm_005": false,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_topk5_bootstrap.json"
+        },
+        {
+          "comparison": "plain_top5_vs_soft_w3.0_top5",
+          "metric": "accuracy",
+          "p_raw": 0.0828,
+          "p_holm": 0.2484,
+          "p_bh": 0.09315,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_topk5_bootstrap.json"
+        },
+        {
+          "comparison": "plain_top5_vs_soft_w3.0_top5",
+          "metric": "macro_f1",
+          "p_raw": 0.2302,
+          "p_holm": 0.4604,
+          "p_bh": 0.243741,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_topk5_bootstrap.json"
+        },
+        {
+          "comparison": "plain_top5_vs_soft_w2.0_top5",
+          "metric": "macro_f1",
+          "p_raw": 0.3186,
+          "p_holm": 0.4604,
+          "p_bh": 0.3186,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c22_conclusion_aware_retrieval/c22_topk5_bootstrap.json"
+        }
+      ]
+    },
+    "F5_scifact_crossdataset": {
+      "description": "SciFact cross-dataset replication. Now spans BOTH the original Llama (degenerate regime, c16_c19 group=E3) AND the new DeepSeek (non-degenerate, c30 paired bootstrap). TOST equivalence (c31, oracle vs oracle+distractor, +-0.03 margin) is a separate equivalence test reported at the family head, not pooled into BH/Holm.",
+      "n_tests": 15,
+      "n_raw_sig": 8,
+      "n_survives_holm": 8,
+      "n_survives_bh": 8,
+      "tests": [
+        {
+          "comparison": "DEEPSEEK_SCIFACT:oracle_vs_bm25_top3",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c24_deepseek_scifact/scifact_paired_bootstrap.json"
+        },
+        {
+          "comparison": "DEEPSEEK_SCIFACT:oracle_vs_bm25_top3",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c24_deepseek_scifact/scifact_paired_bootstrap.json"
+        },
+        {
+          "comparison": "DEEPSEEK_SCIFACT:bm25_top3_vs_oracle_distractor",
+          "metric": "accuracy",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c24_deepseek_scifact/scifact_paired_bootstrap.json"
+        },
+        {
+          "comparison": "DEEPSEEK_SCIFACT:bm25_top3_vs_oracle_distractor",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c24_deepseek_scifact/scifact_paired_bootstrap.json"
+        },
+        {
+          "comparison": "E3:scifact_bm25_top3_vs_scifact_oracle",
+          "metric": "mppr",
+          "p_raw": 0.0,
+          "p_holm": 0.0,
+          "p_bh": 0.0,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "DEEPSEEK_SCIFACT:oracle_vs_bm25_top3",
+          "metric": "macro_f1",
+          "p_raw": 0.0002,
+          "p_holm": 0.002,
+          "p_bh": 0.0005,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c24_deepseek_scifact/scifact_paired_bootstrap.json"
+        },
+        {
+          "comparison": "DEEPSEEK_SCIFACT:bm25_top3_vs_oracle_distractor",
+          "metric": "macro_f1",
+          "p_raw": 0.002,
+          "p_holm": 0.018,
+          "p_bh": 0.00375,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c24_deepseek_scifact/scifact_paired_bootstrap.json"
+        },
+        {
+          "comparison": "E3:scifact_bm25_top3_vs_scifact_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.002,
+          "p_holm": 0.018,
+          "p_bh": 0.00375,
+          "raw_sig_005": true,
+          "survives_holm_005": true,
+          "survives_bh_005": true,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E3:scifact_bm25_top3_vs_scifact_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.1992,
+          "p_holm": 1.0,
+          "p_bh": 0.332,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "DEEPSEEK_SCIFACT:oracle_vs_oracle_distractor",
+          "metric": "accuracy",
+          "p_raw": 0.7476,
+          "p_holm": 1.0,
+          "p_bh": 1.0,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c24_deepseek_scifact/scifact_paired_bootstrap.json"
+        },
+        {
+          "comparison": "DEEPSEEK_SCIFACT:oracle_vs_oracle_distractor",
+          "metric": "macro_f1",
+          "p_raw": 0.8122,
+          "p_holm": 1.0,
+          "p_bh": 1.0,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c24_deepseek_scifact/scifact_paired_bootstrap.json"
+        },
+        {
+          "comparison": "E3:scifact_oracle_distractor_vs_scifact_oracle",
+          "metric": "accuracy",
+          "p_raw": 0.9122,
+          "p_holm": 1.0,
+          "p_bh": 1.0,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "E3:scifact_oracle_distractor_vs_scifact_oracle",
+          "metric": "macro_f1",
+          "p_raw": 0.9328,
+          "p_holm": 1.0,
+          "p_bh": 1.0,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        },
+        {
+          "comparison": "DEEPSEEK_SCIFACT:oracle_vs_oracle_distractor",
+          "metric": "mppr",
+          "p_raw": 0.9506,
+          "p_holm": 1.0,
+          "p_bh": 1.0,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c24_deepseek_scifact/scifact_paired_bootstrap.json"
+        },
+        {
+          "comparison": "E3:scifact_oracle_distractor_vs_scifact_oracle",
+          "metric": "mppr",
+          "p_raw": 1.0,
+          "p_holm": 1.0,
+          "p_bh": 1.0,
+          "raw_sig_005": false,
+          "survives_holm_005": false,
+          "survives_bh_005": false,
+          "source": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json"
+        }
+      ]
+    }
+  }
+}

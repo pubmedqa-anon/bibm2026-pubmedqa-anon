@@ -1,0 +1,374 @@
+{
+  "version": "2.0",
+  "created": "2026-06-04",
+  "supersedes": "1.0 (2026-06-03, 22 entries; missing c13_real_bm25, c32_power_mde, c34_prompt_seeds, autodl c16/c18/c19)",
+  "description": "Canonical artifact manifest for BIBM 2026 submission. Each entry maps a paper claim to a single source-of-truth file with SHA-256 to enable hash-verified reproduction. v2 expands coverage from 22 to 52 entries to address the Round-2 audit finding that v1 did not cover all reported tables and figures.",
+  "paper_directory": "paper_drafts/c8_deepseek_evidence_calibration_v0/overleaf_ieee_review_fix_2026_05_29/",
+  "n_artifacts": 52,
+  "artifacts": [
+    {
+      "path": "outputs/c_track/c10_deepseek_v4pro/raw_outputs/c10_v4pro_raw_output.jsonl",
+      "size_bytes": 233458,
+      "sha256": "569ce746e5a7286378531d6765c6b057114ce6d4ed27e177067bde243fc681a7",
+      "exists": true,
+      "paper_claim": "Table I DeepSeek oracle row; Table II oracle row"
+    },
+    {
+      "path": "outputs/c_track/c14_oracle_distractor/raw_outputs.jsonl",
+      "size_bytes": 127670,
+      "sha256": "e1cf7bdea5879582b4a837a01f388842b24d55ba82f12591a077bdc3c8bec574",
+      "exists": true,
+      "paper_claim": "Table II oracle+distractor row (DeepSeek)"
+    },
+    {
+      "path": "outputs/c_track/c13_real_bm25/deepseek_bm25_top1/raw_outputs.jsonl",
+      "size_bytes": 111012,
+      "sha256": "9f2412b88b9e25a6f4a24952b7bb974c716b1a514a1f54da4a5fa8e0db050fae",
+      "exists": true,
+      "paper_claim": "Table II BM25-top1 row (DeepSeek): Acc .188 / Macro-F1 .185 / maybe-F1 .174 / MPPR 7.5x"
+    },
+    {
+      "path": "outputs/c_track/c13_real_bm25/deepseek_bm25_top3/raw_outputs.jsonl",
+      "size_bytes": 109670,
+      "sha256": "ef8b20b8e088ff25345231a76f0c459957bac6694c9084d27b74a59e78900f02",
+      "exists": true,
+      "paper_claim": "Table II BM25-top3 row (DeepSeek): Acc .397 / Macro-F1 .394 / maybe-F1 .170 / MPPR 5.0x"
+    },
+    {
+      "path": "outputs/c_track/c13_real_bm25/deepseek_bm25_top5/raw_outputs.jsonl",
+      "size_bytes": 108628,
+      "sha256": "dedbf4d54f6db621a8de6a8a0f88d505da723b7435804d8121becc138af72a4d",
+      "exists": true,
+      "paper_claim": "Table II BM25-top5 row (DeepSeek): Acc .561 / Macro-F1 .502 / maybe-F1 .181 / MPPR 3.0x"
+    },
+    {
+      "path": "outputs/c_track/c10_v4pro_evidence_ablation/question_only/raw_outputs.jsonl",
+      "size_bytes": 219779,
+      "sha256": "064b27b785407c5385b20a766d481b7f8835b27a2717ca25cac4f3d88f0c20f7",
+      "exists": true,
+      "paper_claim": "Table II question-only row (DeepSeek)"
+    },
+    {
+      "path": "outputs/c_track/c10_v4pro_two_stage/stage1/raw_outputs.jsonl",
+      "size_bytes": 235495,
+      "sha256": "511c44ee80121217125fbd6bd0c070aca03dfb207c3b069a5feb591404e3afc8",
+      "exists": true,
+      "paper_claim": "Section IV-E Stage 1 sufficiency routing predictions"
+    },
+    {
+      "path": "outputs/c_track/c10_v4pro_two_stage/stage2/raw_outputs.jsonl",
+      "size_bytes": 193921,
+      "sha256": "aedf0f7d000d06b40844a9bc231eab858b85e4d33ec71a87cef9f75a4e2028fe",
+      "exists": true,
+      "paper_claim": "Section IV-E Stage 2 polarity predictions"
+    },
+    {
+      "path": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_deepseek_e4_bootstrap.json",
+      "size_bytes": 1729,
+      "sha256": "7a2c951fdab91370f5b0ee26af9908c8a2b452660e8b0c402756780e285bf053",
+      "exists": true,
+      "paper_claim": "Section IV-D conclusion-intervention paired bootstrap (DeepSeek)"
+    },
+    {
+      "path": "outputs/c_track/c20_deepseek_conclusion_intervention/c20_length_confound_bootstrap.json",
+      "size_bytes": 2783,
+      "sha256": "8952f20aa8d1a14ab41b028312b0cd06db42440fbd7c6f711157a99800c82fba",
+      "exists": true,
+      "paper_claim": "Section IV-D length-matched control: conclusion-deletion p<0.001 vs equal-length other-sentence p=0.14"
+    },
+    {
+      "path": "outputs/c_track/c21_deepseek_distractor_sweep/c21_deepseek_e2_bootstrap.json",
+      "size_bytes": 4808,
+      "sha256": "239ee883b8c3ee3566472a1d15ce7c7b0ec81db1f8b5ed16d4123b5082587d22",
+      "exists": true,
+      "paper_claim": "Section VI distractor sweep: 4 raw-significant cells on MPPR (BH+Holm survive)"
+    },
+    {
+      "path": "outputs/c_track/c22_conclusion_aware_retrieval/c22_retrieval_bootstrap.json",
+      "size_bytes": 3208,
+      "sha256": "ff85c94658b6289f8215e66140f152b4e7be1d294a4e5dc57242e6bc1852b0ea",
+      "exists": true,
+      "paper_claim": "Table IV k=3 dose-response (Acc .381 -> .621, MPPR 5.1 -> 2.5x, maybe-F1 .158 -> .217)"
+    },
+    {
+      "path": "outputs/c_track/c22_conclusion_aware_retrieval/c22_topk5_bootstrap.json",
+      "size_bytes": 2016,
+      "sha256": "6e42fce658fac0ab9bae095f66d6fb304382b0be30672d72898f09cee1a26595",
+      "exists": true,
+      "paper_claim": "Section IV-D equal-budget k=5: soft-2.0 vs plain Acc +.024 p=0.036; soft-3.0 p=0.083"
+    },
+    {
+      "path": "outputs/c_track/c23_conclusion_detector_eval.json",
+      "size_bytes": 1132,
+      "sha256": "833a8139b38c923e07340e726f68d4a58d1a70c65f2b8932efc4eae963502f5a",
+      "exists": true,
+      "paper_claim": "Section III-E conclusion detector: precision 0.68 / recall 0.60 / F1 0.64 / accuracy 0.8875"
+    },
+    {
+      "path": "outputs/analysis/bm25_conclusion_coverage.json",
+      "size_bytes": 375089,
+      "sha256": "7ea744dc369f918e206e66d57ee71578f441ac23103d5a2b60d22f429023d0f3",
+      "exists": true,
+      "paper_claim": "Section IV-D coverage statistics: BM25 conclusion-coverage rates by k"
+    },
+    {
+      "path": "outputs/c_track/c24_deepseek_scifact/scifact_deepseek_oracle/raw_outputs.jsonl",
+      "size_bytes": 127964,
+      "sha256": "b0badf237445272a640c8515a89af2f97759be43c3042f2e1bfe0f9746ee84c4",
+      "exists": true,
+      "paper_claim": "Section IV-C(iii) SciFact-DeepSeek oracle row: Acc .810 / Macro-F1 .803 / maybe-F1 .760"
+    },
+    {
+      "path": "outputs/c_track/c24_deepseek_scifact/scifact_deepseek_oracle_distractor/raw_outputs.jsonl",
+      "size_bytes": 138083,
+      "sha256": "58301527a4164ca2971dcd1f340d4adac5f4fbd770289259459c8b7ae11f1332",
+      "exists": true,
+      "paper_claim": "Section IV-C(iii) SciFact-DeepSeek oracle+distractor row (TOST equivalence partner)"
+    },
+    {
+      "path": "outputs/c_track/c24_deepseek_scifact/scifact_deepseek_bm25_top3/raw_outputs.jsonl",
+      "size_bytes": 131067,
+      "sha256": "aef096606c90caa0daaddd7975ded4b8891d23eeb0ec3883879f6aa6c16615f4",
+      "exists": true,
+      "paper_claim": "Section IV-C(iii) SciFact-DeepSeek BM25-top3 row (reduction-not-noise contrast)"
+    },
+    {
+      "path": "outputs/c_track/c24_deepseek_scifact/scifact_paired_bootstrap.json",
+      "size_bytes": 3272,
+      "sha256": "5d4d4a1a17fc6429cfe74fe2cde8cdf544e1a8f54d25cda17f0317416c8b7e59",
+      "exists": true,
+      "paper_claim": "Section IV-C(iii) SciFact paired bootstrap: 8 raw-significant cells; MPPR diff CI [-0.265, -0.141]"
+    },
+    {
+      "path": "outputs/c_track/c24_deepseek_scifact/scifact_noise_null_tost.json",
+      "size_bytes": 1547,
+      "sha256": "7b51b8799629a4b50e259528f281aef47ff4b9551c14592d9b3435e2cf449402",
+      "exists": true,
+      "paper_claim": "Section IV-C(iii) SciFact TOST equivalence margin +/-0.03; both 90% CIs within margin"
+    },
+    {
+      "path": "outputs/c_track/c25_multiple_comparison_correction/correction_report.json",
+      "size_bytes": 38214,
+      "sha256": "32bad8b55f5be2e501c8cb847be4d1f6f26fd2b3658e8459e84c0b00298fd782",
+      "exists": true,
+      "paper_claim": "Archival v1 multiple-comparison correction (91 tests; superseded by v2)"
+    },
+    {
+      "path": "outputs/c_track/c25_v2_multiple_comparison_correction/correction_report_v2.json",
+      "size_bytes": 43033,
+      "sha256": "3e1cf83ae1a5c96e34540c7b67c764f333b894e3990c6f6a178c46a6fc8d573e",
+      "exists": true,
+      "paper_claim": "Section VII-C(10) multiple-comparison correction over 100 tests in 5 pre-registered families (BH-FDR + Holm)"
+    },
+    {
+      "path": "outputs/c_track/c27_selfconsistency/raw_samples.jsonl",
+      "size_bytes": 2196087,
+      "sha256": "66b50072c20ecc6580353b27c40d42cf7756670df2753853964f98169c2f8d7d",
+      "exists": true,
+      "paper_claim": "Section VI behavioural-variance probe: temperature=0.7, N=10 samples per instance"
+    },
+    {
+      "path": "outputs/c_track/c27_selfconsistency/per_instance_features.jsonl",
+      "size_bytes": 331271,
+      "sha256": "d876116ea1cc201929169c998b48d0d3dd957ab1b68b49135388e2259ba24b3b",
+      "exists": true,
+      "paper_claim": "Section VI per-instance behavioural features (entropy, vote-margin, etc.)"
+    },
+    {
+      "path": "outputs/c_track/c27_selfconsistency/feature_summary.json",
+      "size_bytes": 2663,
+      "sha256": "2126e52fde200d6abf63b966f56cd523aa0a0b6d47a61eab961fce6482564d7b",
+      "exists": true,
+      "paper_claim": "Section VI feature summary statistics"
+    },
+    {
+      "path": "outputs/c_track/c27_selfconsistency/c29_decision_report.json",
+      "size_bytes": 4738,
+      "sha256": "5cb923d358a156f0d71e0cdc9b210d4bd5af0cf111cad8718bc4545ef42e1eec",
+      "exists": true,
+      "paper_claim": "Section VI P1 negative-finding decision report (logreg +0.017 ns; entropy +0.032 ns; preregistered gates FAIL)"
+    },
+    {
+      "path": "outputs/c_track/c32_power_mde/c32_mde_report.json",
+      "size_bytes": 1871,
+      "sha256": "2b3a1c72c288e9e25bd4c1743953bc85ee85e98bf1ad7d0cfd88fa545afcf607",
+      "exists": true,
+      "paper_claim": "Section VI-C power simulation: +0.05 power 0% / +0.10 power 1.4% / +0.15 power 84.6% (1000 sims x 4 epsilons x 2000 boots)"
+    },
+    {
+      "path": "outputs/c_track/c34_prompt_seeds/c34_summary.json",
+      "size_bytes": 6383,
+      "sha256": "5c4d8999f24445e2fa9235de22f8a28ff2284df27a2acc32e0e465cfb5fe0709",
+      "exists": true,
+      "paper_claim": "Section V-B noise band: baseline .767+/-.012 / strict .612+/-.013 / lenient .785+/-.008 (3 prompts x 3 sessions)"
+    },
+    {
+      "path": "outputs/c_track/c34_prompt_seeds/raw_outputs/baseline_session1.jsonl",
+      "size_bytes": 26546,
+      "sha256": "071a3c7a0f817288a0da0c84a038406365f1f9f3ff83563725dc527dbbf0dd1c",
+      "exists": true,
+      "paper_claim": "Section V-B c34 baseline session 1 raw predictions"
+    },
+    {
+      "path": "outputs/c_track/c34_prompt_seeds/raw_outputs/baseline_session2.jsonl",
+      "size_bytes": 26546,
+      "sha256": "799aa633b6863a0c51c0797a49042e605e0aed4b4b5219c67b68b0864847132e",
+      "exists": true,
+      "paper_claim": "Section V-B c34 baseline session 2 raw predictions"
+    },
+    {
+      "path": "outputs/c_track/c34_prompt_seeds/raw_outputs/baseline_session3.jsonl",
+      "size_bytes": 26514,
+      "sha256": "50090f6208f454cc642c4b71a03eb28e89bd2f28db28bbd4a0550d516d02e1b9",
+      "exists": true,
+      "paper_claim": "Section V-B c34 baseline session 3 raw predictions"
+    },
+    {
+      "path": "outputs/c_track/c34_prompt_seeds/raw_outputs/strict_session1.jsonl",
+      "size_bytes": 26362,
+      "sha256": "bf077a468790622eb1284242ee02080f60eaea054d0afef30e3cce6438dee0fe",
+      "exists": true,
+      "paper_claim": "Section V-B c34 strict-sufficiency session 1 raw predictions"
+    },
+    {
+      "path": "outputs/c_track/c34_prompt_seeds/raw_outputs/strict_session2.jsonl",
+      "size_bytes": 26406,
+      "sha256": "a3208ea3e3fe227bef71c04e2c5279e89df012d2d5d7ffe69e8dd2dbaf8a8209",
+      "exists": true,
+      "paper_claim": "Section V-B c34 strict-sufficiency session 2 raw predictions"
+    },
+    {
+      "path": "outputs/c_track/c34_prompt_seeds/raw_outputs/strict_session3.jsonl",
+      "size_bytes": 26376,
+      "sha256": "817524e04df8aadfa893f97266a8ab907aebcf755b0a3190802b85943fc4c584",
+      "exists": true,
+      "paper_claim": "Section V-B c34 strict-sufficiency session 3 raw predictions"
+    },
+    {
+      "path": "outputs/c_track/c34_prompt_seeds/raw_outputs/lenient_session1.jsonl",
+      "size_bytes": 26240,
+      "sha256": "6f6d18437d9a7abfbc2143f740892ceaaa6358b215bcc32564330ab41faa856a",
+      "exists": true,
+      "paper_claim": "Section V-B c34 lenient-polarity session 1 raw predictions"
+    },
+    {
+      "path": "outputs/c_track/c34_prompt_seeds/raw_outputs/lenient_session2.jsonl",
+      "size_bytes": 26264,
+      "sha256": "a5fbd0a30ae625c8db6c540236e32776649c6a56112b3095968fb59a0adc91bd",
+      "exists": true,
+      "paper_claim": "Section V-B c34 lenient-polarity session 2 raw predictions"
+    },
+    {
+      "path": "outputs/c_track/c34_prompt_seeds/raw_outputs/lenient_session3.jsonl",
+      "size_bytes": 26258,
+      "sha256": "e3149baab1430ad40a670784d97b957c9ca00e5b43de6a63df8322d31e9aba60",
+      "exists": true,
+      "paper_claim": "Section V-B c34 lenient-polarity session 3 raw predictions"
+    },
+    {
+      "path": "outputs/c_track/c10_llama_baseline/c10_llama_output/reports/c10_llama31_8b_instruct_evaluation.json",
+      "size_bytes": 731,
+      "sha256": "0f416f72cef1554ffe6d50329b2516cba35a6eb2802ef8ef1a9cb75c8dd3c66a",
+      "exists": true,
+      "paper_claim": "Table I Llama oracle row evaluation summary"
+    },
+    {
+      "path": "autodl_results/c16_c19_results_extracted/c16_llama_bm25_sweep_output/llama_bm25_top1/raw_outputs.jsonl",
+      "size_bytes": 119974,
+      "sha256": "cf5fe338ed0b4d5f81df7667f1e37714ee91c7656aad982248119b20e4a2c369",
+      "exists": true,
+      "paper_claim": "Table III Llama BM25-top1 raw predictions"
+    },
+    {
+      "path": "autodl_results/c16_c19_results_extracted/c16_llama_bm25_sweep_output/llama_bm25_top3/raw_outputs.jsonl",
+      "size_bytes": 119908,
+      "sha256": "80e093b2f0eea38f722e35da42eb50fb44c46d59f66450337358009b0a01c0b0",
+      "exists": true,
+      "paper_claim": "Table III Llama BM25-top3 raw predictions: Acc .589 / 95 maybe / MPPR 0.86x"
+    },
+    {
+      "path": "autodl_results/c16_c19_results_extracted/c16_llama_bm25_sweep_output/llama_bm25_top5/raw_outputs.jsonl",
+      "size_bytes": 119668,
+      "sha256": "0efedea54fe93153509e9e50128238024e68011fd2d2df34811951ba5d1687af",
+      "exists": true,
+      "paper_claim": "Table III Llama BM25-top5 raw predictions"
+    },
+    {
+      "path": "outputs/c_track/c15_llama_oracle_distractor/raw_outputs.jsonl",
+      "size_bytes": 126328,
+      "sha256": "666c7a96dad3d5d467e00582a7cd7674914f7caa309029ca044f770480295530",
+      "exists": true,
+      "paper_claim": "Llama oracle+distractor cross-model control"
+    },
+    {
+      "path": "outputs/c_track/c15_llama_oracle_distractor/llama_oracle_vs_distractor_bootstrap.json",
+      "size_bytes": 1808,
+      "sha256": "56868bf24584fae1490a16c898eb4b4e841a6d7897c876640d434091a73414f0",
+      "exists": true,
+      "paper_claim": "Llama oracle vs distractor bootstrap (cross-model corroboration)"
+    },
+    {
+      "path": "outputs/c_track/c16_c19_results/c16_c19_bootstrap.json",
+      "size_bytes": 7694,
+      "sha256": "132845b8361b900ef45103c0872aab5bde567e34c22653520a07a9cdb8668c05",
+      "exists": true,
+      "paper_claim": "Llama c16-c19 paired bootstrap: BM25 sweep, distractor sweep, SciFact, conclusion-intervention"
+    },
+    {
+      "path": "autodl_results/c16_c19_results_extracted/c18_scifact_crossdataset_output/scifact_llama_oracle/raw_outputs.jsonl",
+      "size_bytes": 126033,
+      "sha256": "209a8f28e7b2c77b01ad1fbb5d4256600f562d7e2964439d2205fafd31d7927f",
+      "exists": true,
+      "paper_claim": "SciFact-Llama oracle (degenerate-regime baseline)"
+    },
+    {
+      "path": "autodl_results/c16_c19_results_extracted/c18_scifact_crossdataset_output/scifact_llama_oracle_distractor/raw_outputs.jsonl",
+      "size_bytes": 136058,
+      "sha256": "59c468db31396e347c4d3e8fff7e844890b2035f9754adbd902c1dad5e51651f",
+      "exists": true,
+      "paper_claim": "SciFact-Llama oracle+distractor"
+    },
+    {
+      "path": "autodl_results/c16_c19_results_extracted/c18_scifact_crossdataset_output/scifact_llama_bm25_top3/raw_outputs.jsonl",
+      "size_bytes": 128834,
+      "sha256": "cad3079a898a3349e7428db9b7ae435a31920a80f54eb8722edfb401a5ea62cb",
+      "exists": true,
+      "paper_claim": "SciFact-Llama BM25-top3"
+    },
+    {
+      "path": "autodl_results/c16_c19_results_extracted/c19_conclusion_intervention_output/llama_oracle_minus_conclusion/raw_outputs.jsonl",
+      "size_bytes": 227261,
+      "sha256": "db2f34b5979ca2480b919875d2f281893a41d63f1aafc63374b8b393ba1970d2",
+      "exists": true,
+      "paper_claim": "Llama conclusion-deletion intervention (cross-model corroboration of Section IV-D)"
+    },
+    {
+      "path": "autodl_results/c16_c19_results_extracted/c19_conclusion_intervention_output/llama_bm25_top3_plus_conclusion/raw_outputs.jsonl",
+      "size_bytes": 245260,
+      "sha256": "1049c7a3ce563db907a74813fe10fad0ffb6ae872437941e541afdc4b48cb347",
+      "exists": true,
+      "paper_claim": "Llama BM25-top3+conclusion intervention"
+    },
+    {
+      "path": "outputs/c_track/c10_statistical_tests/c10_paired_bootstrap_report.json",
+      "size_bytes": 1589,
+      "sha256": "948424a3c128ca79223c74bcc25d7357e6a2f595c20253bf070fd4e14f76b829",
+      "exists": true,
+      "paper_claim": "Section V DeepSeek main-ablation paired bootstrap: 4/4 survive BH+Holm"
+    },
+    {
+      "path": "outputs/c_track/c10_v4pro_two_stage/combined/two_stage_combined_evaluation.json",
+      "size_bytes": 708,
+      "sha256": "a18879409a3f52e4d9db749c291e0352295c8350ab904b7bdc178ffaf61af16f",
+      "exists": true,
+      "paper_claim": "Section IV-E two-stage gate combined evaluation"
+    },
+    {
+      "path": "outputs/c_track/c14_oracle_distractor/oracle_vs_distractor_bootstrap.json",
+      "size_bytes": 1782,
+      "sha256": "ebca7202795310289883e2776f0d0755cc6fdb11f6232ad2311f6b62f48e5525",
+      "exists": true,
+      "paper_claim": "Table II caption: oracle vs oracle+distractor paired bootstrap (n=10000, seed=42)"
+    }
+  ]
+}
